@@ -94,7 +94,12 @@ local servers, mason_tools, formatters, parsers = {}, {}, {}, {}
 for _, lang in pairs(require 'custom.languages') do
   vim.list_extend(parsers, lang.parsers or {})
   local req = type(lang.requires) == 'string' and { lang.requires } or lang.requires
-  local available = not req or vim.iter(req):any(function(exe) return vim.fn.executable(exe) == 1 end)
+  local available
+  if type(req) == 'function' then
+    available = req()
+  else
+    available = not req or vim.iter(req):any(function(exe) return vim.fn.executable(exe) == 1 end)
+  end
   if available then
     servers = vim.tbl_extend('force', servers, lang.lsp or {})
     vim.list_extend(mason_tools, lang.mason or {})

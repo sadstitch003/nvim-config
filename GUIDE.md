@@ -15,7 +15,7 @@ What this setup can do and how to use it day to day.
 | File tabs | Open files as tabs at the top | `Shift-h` / `Shift-l` |
 | Fuzzy search | Find files, text in the project, symbols, recent files | `Space s …` |
 | Outline | List of functions/structs/classes on the right | `Space o` |
-| Language smarts | Autocomplete, go-to-definition, rename, errors inline (Go, Rust, TS/JS/React Native, Tailwind, Python, PHP, Swift, Kotlin/KMP, Lua) | `grd`, `grn`, `K` |
+| Language smarts | Autocomplete, go-to-definition, rename, errors inline (Go, Rust, TS/JS/Next.js/React Native, Tailwind, Python, PHP, C/C++, C#, Swift, Kotlin/KMP, Lua) | `grd`, `grn`, `K` |
 | Format on save | gofmt / rustfmt / prettier / ruff / stylua | automatic, or `Space f` |
 | Problems list | All errors/warnings in the project | `Space x x` |
 | Terminals | Several terminals for AI agents / servers | `Space t`, `2 Space t` |
@@ -161,6 +161,8 @@ Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to
 | Next.js | Start the server with `NODE_OPTIONS=--inspect next dev` (Windows PowerShell: `$env:NODE_OPTIONS="--inspect"; npx next dev`) → `F5` → "Attach to process" |
 | Python | `F5` → "Launch current file" |
 | Swift | `swift build` first → `F5` → pick the binary in `.build/debug/` |
+| C / C++ | Build with debug info (`-g`, or CMake Debug) → `F5` → pick the program |
+| React Native | Use the React Native / Expo dev tools (press `j` in Metro). Not set up inside Neovim |
 
 ---
 

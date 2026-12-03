@@ -73,7 +73,7 @@ require('dap-go').setup { delve = { detached = not win } }
 
 local function installed(path) return vim.uv.fs_stat(path) ~= nil end
 
--- Rust & Swift (codelldb)
+-- Rust, Swift, C/C++ (codelldb)
 local codelldb = vim.fs.joinpath(mason, 'codelldb', 'extension', 'adapter', win and 'codelldb.exe' or 'codelldb')
 if installed(codelldb) then
   dap.adapters.codelldb = {
@@ -94,6 +94,8 @@ if installed(codelldb) then
   end
   dap.configurations.rust = launch '/target/debug/' -- after `cargo build`
   dap.configurations.swift = launch '/.build/debug/' -- after `swift build`
+  dap.configurations.c = launch '/' -- pick your compiled program (build with -g)
+  dap.configurations.cpp = dap.configurations.c
 end
 
 -- JavaScript / TypeScript / Next.js (js-debug-adapter)

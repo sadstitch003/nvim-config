@@ -2,7 +2,8 @@
 -- LANGUAGES: the ONE place to add / remove language support.
 --
 -- Each entry can have:
---   requires   = executable(s) that must exist on this machine (any of them).
+--   requires   = executable(s) that must exist on this machine (any of them),
+--                or a function returning true/false for custom checks.
 --                If missing, the LSP / tools / formatters for that language are
 --                skipped, so the same config works on every device.
 --   parsers    = Treesitter parsers (syntax highlighting). Always installed.
@@ -37,12 +38,13 @@ return {
     formatters = { lua = { 'stylua' } },
   },
 
+  -- Go (Fiber, Gin, swag... all covered by gopls)
   go = {
     requires = 'go',
     parsers = { 'go', 'gomod', 'gosum', 'gowork' },
     lsp = { gopls = {} },
-    mason = { 'gopls', 'delve' }, -- delve = Go debugger
-    formatters = { go = { 'gofmt' } },
+    mason = { 'gopls', 'goimports', 'delve' }, -- delve = Go debugger
+    formatters = { go = { 'goimports' } }, -- gofmt formatting + adds/removes imports
   },
 
   rust = {
@@ -53,15 +55,17 @@ return {
     formatters = { rust = { 'rustfmt' } },
   },
 
-  -- JavaScript / TypeScript / React / React Native / Next.js / Tailwind
+  -- JavaScript / TypeScript / React / React Native / Next.js / Tailwind (NativeWind)
+  -- eslint only activates in projects that have an ESLint config.
   web = {
     requires = 'node',
     parsers = { 'javascript', 'typescript', 'tsx', 'jsdoc', 'json', 'css', 'html' },
     lsp = {
       ts_ls = {},
+      eslint = {},
       tailwindcss = { filetypes = { 'html', 'css', 'scss', 'javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'vue', 'svelte', 'astro' } },
     },
-    mason = { 'typescript-language-server', 'tailwindcss-language-server', 'prettier', 'js-debug-adapter' },
+    mason = { 'typescript-language-server', 'eslint-lsp', 'tailwindcss-language-server', 'prettier', 'js-debug-adapter' },
     formatters = {
       javascript = { 'prettier' },
       javascriptreact = { 'prettier' },
@@ -87,6 +91,28 @@ return {
     mason = { 'intelephense' },
   },
 
+  -- C / C++: clangd also formats (uses .clang-format if the project has one).
+  -- For big projects, generate compile_commands.json (CMake: -DCMAKE_EXPORT_COMPILE_COMMANDS=ON).
+  cpp = {
+    requires = { 'clang', 'gcc', 'cl', 'cc', 'cmake' },
+    parsers = { 'c', 'cpp', 'cmake' },
+    lsp = { clangd = {} },
+    mason = { 'clangd', 'codelldb' }, -- codelldb = debugger
+  },
+
+  -- C# / .NET: Microsoft's Roslyn server (formats via LSP). Needs the .NET SDK, not just the runtime.
+  csharp = {
+    requires = function()
+      local dotnet = vim.fn.exepath 'dotnet'
+      if dotnet == '' then return false end
+      local sdk_dir = vim.fs.joinpath(vim.fs.dirname(vim.fn.resolve(dotnet)), 'sdk')
+      return vim.fn.isdirectory(sdk_dir) == 1 and #vim.fn.readdir(sdk_dir) > 0
+    end,
+    parsers = { 'c_sharp' },
+    lsp = { roslyn_ls = {} },
+    mason = { 'roslyn-language-server' },
+  },
+
   -- Swift / iOS: toolchain comes with Xcode (Mac) or swift.org (Windows/Linux).
   -- Syntax parser installs automatically the first time you open a .swift file.
   swift = {
@@ -107,6 +133,6 @@ return {
 
   -- Always-on extras (Markdown notes, configs, SQL for the DB client, shell)
   misc = {
-    parsers = { 'bash', 'c', 'diff', 'html', 'markdown', 'markdown_inline', 'yaml', 'sql', 'regex' },
+    parsers = { 'bash', 'diff', 'html', 'markdown', 'markdown_inline', 'yaml', 'sql', 'regex' },
   },
 }

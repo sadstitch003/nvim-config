@@ -6,6 +6,42 @@ Running `nvim` with no file shows a start screen with shortcuts.
 
 ---
 
+## How do I…? (quick answers when stuck)
+
+| I want to… | Do this |
+|---|---|
+| Open a project | `cd my-project` then `nvim .` |
+| Reopen what I had open last time | `Space q s` |
+| Find a file | `Space s f` |
+| Find text in the project | `Space s g` |
+| Show / hide the file tree | `\` |
+| New / rename / delete file | In the tree: `a` / `r` / `d` |
+| Switch file tabs | `Shift-h` / `Shift-l`, or `Space Space` to pick |
+| Close the current file | `Space b d` |
+| Save / quit | `:w` / `:q` (all: `:wa` / `:qa`) |
+| Undo / redo | `u` / `Ctrl-r` |
+| Comment a line | `gcc` (selection: `gc`) |
+| Replace in file | `:%s/old/new/g` |
+| Rename a variable everywhere | `grn` |
+| Jump to definition / go back | `grd` / `Ctrl-o` |
+| Read docs for a function | `K` |
+| See all errors | `Space x x` |
+| Fix an error automatically | `gra` |
+| Format the file | Save it (or `Space f`) |
+| Open a terminal / a 2nd one | `Space t` / `2 Space t` |
+| Get out of the terminal | `Esc Esc` (back in: `i`) |
+| Commit / push | `Space g g` → `space` stage, `c` commit, `P` push |
+| See what I changed | `Space g e` (list), `Space h p` (preview line) |
+| Debug | `F9` breakpoint, `F5` start, `F10` step |
+| Query a database | `Space d b` |
+| Write a note / todo | `Space n` |
+| Turn AI suggestions on | `Space a i`, accept with `Alt-a` |
+| Something looks broken | `:messages`, then `:checkhealth` |
+| A language isn't working | Is its toolchain installed? Then restart and check `:Mason` |
+| Forgot everything | `Space ?` for the docs, or press `Space` and wait |
+
+---
+
 ## Keybinds
 
 ### Files, Tabs & Panels (VS Code-like)
@@ -168,11 +204,13 @@ To **update** all plugins, run `:lua vim.pack.update()`, then commit `nvim-pack-
 | Language | LSP | Formatter | Debugger | Turns on when found |
 |---|---|---|---|---|
 | Lua | lua_ls | stylua | – | always |
-| Go (+ swag) | gopls | gofmt | delve | `go` |
+| Go (Fiber, Gin, swag…) | gopls | goimports (gofmt + auto imports) | delve | `go` |
 | Rust | rust_analyzer | rustfmt | codelldb | `cargo` |
-| JS / TS / React / RN / Next.js / Tailwind | ts_ls, tailwindcss | prettier | js-debug-adapter | `node` |
+| JS / TS / React / React Native / Next.js / Tailwind | ts_ls, eslint, tailwindcss | prettier | js-debug-adapter | `node` |
 | Python | pyright, ruff | ruff | debugpy | `python3` / `python` |
-| PHP | intelephense | (LSP) | – | `php` |
+| PHP (+ Composer) | intelephense | (LSP) | – | `php` |
+| C / C++ | clangd | (clangd / .clang-format) | codelldb | a compiler (`clang`/`gcc`/`cl`) or `cmake` |
+| C# / .NET | roslyn_ls | (LSP) | – | the .NET **SDK** (not just the runtime) |
 | Swift / iOS | sourcekit-lsp | swift format | codelldb | `swift` (Xcode on Mac, swift.org on Windows) |
 | Kotlin / KMP / Android | kotlin_lsp (JetBrains) | ktlint | – | `java` (a JDK) |
 

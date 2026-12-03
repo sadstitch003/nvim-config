@@ -18,6 +18,8 @@ winget install GoLang.Go
 winget install Rustlang.Rustup            # then run: rustup default stable
 winget install Python.Python.3.12
 winget install Microsoft.OpenJDK.21         # Kotlin / KMP
+winget install Microsoft.DotNet.SDK.9       # C# (the SDK, not just the runtime)
+winget install LLVM.LLVM                    # C / C++ (clang)
 # Swift on Windows: https://www.swift.org/install/windows/
 ```
 - **C compiler:** syntax parsers need one. Install *Visual Studio Build Tools* (choose "Desktop development with C++") or run `winget install zig.zig`.
@@ -32,7 +34,8 @@ brew install --cask font-jetbrains-mono-nerd-font
 # Languages you use
 brew install go python
 brew install rustup && rustup-init
-brew install openjdk@21                   # Kotlin / KMP (Swift comes with Xcode)
+brew install openjdk@21                   # Kotlin / KMP (Swift + C/C++ come with Xcode)
+brew install --cask dotnet-sdk            # C#
 ```
 Then select the Nerd Font in your terminal settings (iTerm2 / Terminal / Ghostty / WezTerm…).
 
