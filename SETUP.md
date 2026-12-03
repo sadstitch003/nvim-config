@@ -39,7 +39,11 @@ brew install rustup && rustup-init
 brew install openjdk@21                   # Kotlin / KMP (Swift + C/C++ come with Xcode)
 brew install --cask dotnet-sdk            # C#
 ```
-Then select the Nerd Font in your terminal settings (iTerm2 / Terminal / Ghostty / WezTerm…).
+> **Important: set the font in your terminal.** Neovim's icons only show with a Nerd Font, and the font is a terminal setting (it is not stored in this repo).
+> - **Terminal.app:** Settings → Profiles → Text → Font → *JetBrainsMono Nerd Font*
+> - **iTerm2:** Settings → Profiles → Text → Font → *JetBrainsMono Nerd Font*
+> - **Ghostty:** add `font-family = JetBrainsMono Nerd Font` to `~/.config/ghostty/config`
+> - **Windows Terminal:** Settings → Defaults → Appearance → Font face → *JetBrainsMono Nerd Font*
 
 ---
 

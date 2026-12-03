@@ -21,6 +21,8 @@ vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
 
 vim.o.number = true
+vim.o.relativenumber = true -- other lines show distance from the cursor (for 5j, 3k...)
+vim.o.wrap = false -- long code lines scroll sideways (Markdown wraps, see below)
 vim.o.mouse = 'a'
 vim.o.showmode = false
 vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
@@ -66,6 +68,15 @@ vim.diagnostic.config {
     on_jump = function(_, bufnr) vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false } end,
   },
 }
+
+vim.api.nvim_create_autocmd('FileType', {
+  desc = 'Wrap long lines in prose files',
+  pattern = { 'markdown', 'text', 'gitcommit' },
+  callback = function()
+    vim.opt_local.wrap = true
+    vim.opt_local.linebreak = true
+  end,
+})
 
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking text',
