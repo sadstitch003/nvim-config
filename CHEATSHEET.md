@@ -1,273 +1,294 @@
-# Neovim Cheat Sheet
+# Cheat Sheet
 
-`<leader>` is **Space**. Press Space and wait to see every key.
-Search all keys: `<leader>sk`. Open the docs: `<leader>?` or `:Docs`.
-Run `nvim` with no file to get the start screen.
+This is a quick reference for the configuration: answers to common tasks, every key binding, and the plugins and languages it includes. For explanations of how each feature works, see [GUIDE.md](GUIDE.md).
 
-**On Mac:** same keys. `Ctrl` is the `Control` key. `Alt` is the `Option` key (turn on "Option as Meta" in your terminal, see SETUP.md). For F keys, press `fn` with them, or use the `Space d` debug keys.
+The leader key is `Space`, written as `<leader>` in the key tables. Press `Space` and wait to see the available keys, or press `Space ?` to open the documentation. On macOS, `Ctrl` is the Control key and `Alt` is the Option key.
 
----
+## Common tasks
 
-## How do I...?
-
-| I want to... | Do this |
+| Task | Keys |
 |---|---|
-| Open a project | `cd my-project`, then `nvim .` |
-| Reopen what I had open last time | `Space q s` |
+| Open a project | In a terminal: `cd my-project`, then `nvim .` |
+| Reopen the files from last time | `Space q s` |
 | Find a file | `Space s f` |
-| Find text in the project | `Space s g` |
-| Show / hide the file tree | `\` |
-| New / rename / delete a file | In the tree: `a` / `r` / `d` |
-| Switch file tabs | `Shift-h` / `Shift-l`, or `Space Space` |
+| Search text in the project | `Space s g` |
+| Show or hide the file explorer | `\` |
+| Create / rename / delete a file | In the file explorer: `a` / `r` / `d` |
+| Switch between file tabs | `Shift-h` / `Shift-l`, or `Space Space` |
 | Close the current file | `Space b d` |
-| Save / quit | `:w` / `:q` |
-| Save all / quit all | `:wa` / `:qa` |
+| Save / quit | `:w` / `:qa` |
 | Undo / redo | `u` / `Ctrl-r` |
-| Comment a line / selection | `gcc` / `gc` |
-| Replace in file | `:%s/old/new/g` |
+| Comment out a line | `gcc` |
+| Replace text in the file | `:%s/old/new/g` |
 | Rename a variable everywhere | `grn` |
-| Jump to definition / go back | `grd` / `Ctrl-o` |
-| Read docs for a function | `K` |
+| Go to a definition and back | `grd`, then `Ctrl-o` |
+| Read the documentation of a function | `K` |
 | See all errors | `Space x x` |
-| Fix an error | `gra` |
+| Apply a quick fix | `gra` |
 | Format the file | `:w` or `Space f` |
-| Open a terminal / a 2nd one | `Space t` / `2 Space t` |
-| Leave the terminal / go back in | `Esc Esc` / `i` |
-| Commit / push | `Space g g`, then `space` stage, `c` commit, `P` push |
-| See what I changed | `Space g e` (list), `Space h p` (preview line) |
-| Debug | `F9` breakpoint, `F5` start, `F10` step |
+| Open a terminal / a second terminal | `Space t` / `2 Space t` |
+| Leave a terminal / type in it again | `Esc Esc` / `i` |
+| Commit and push | `Space g g`, then `space` to stage, `c` to commit, `P` to push |
+| See what changed | `Space g e`, or `Space h p` on a changed line |
+| Debug | `F9` to set a breakpoint, `F5` to start, `F10` to step |
 | Query a database | `Space d b` |
-| Write a note / todo | `Space n` |
-| Turn AI suggestions on | `Space a i`, accept with `Alt-a` |
-| Something looks broken | `:messages`, then `:checkhealth` |
-| A language isn't working | Install its toolchain, restart, check `:Mason` |
-| Forgot a key | `Space ?` or press `Space` and wait |
+| Open the notes | `Space n` |
+| Turn on AI suggestions | `Space a i`, then `Alt-a` to accept |
+| Diagnose a problem | `:messages`, then `:checkhealth` |
+| Fix a language that is not working | Install its toolchain, restart Neovim, check `:Mason` |
 
----
+## Key bindings
 
-## Keybinds
-
-### Files, Tabs & Panels
+### Files, tabs and panels
 | Key | Action |
 |---|---|
-| `\` | File explorer (left). Tabs at its top: Files / Buffers / Git |
-| `<leader>ge` | Changed-files panel |
-| `<leader>o` | Outline of functions and structs (right) |
+| `\` | Show or hide the file explorer. `<` and `>` switch between its Files, Buffers and Git views |
+| `<leader>ge` | Open the file explorer's Git view, which lists changed files |
+| `<leader>o` | Show or hide the outline of functions and types |
 | `<S-l>` / `<S-h>` | Next / previous file tab |
-| `<leader>bd` | Close current tab |
-| `<leader><leader>` | Pick an open file |
-| `<C-h/j/k/l>` | Move between split windows |
+| `<leader>bd` | Close the current file tab |
+| `<leader><leader>` | Pick an open file from a list |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | Move to the window on the left, below, above, right |
 
 ### Search
 | Key | Action |
 |---|---|
-| `<leader>sf` | Find files |
-| `<leader>sg` | Search text in the project |
-| `<leader>sw` | Search the word under the cursor |
-| `<leader>/` | Search in current file |
-| `<leader>s.` | Recent files |
-| `<leader>sd` / `<leader>xx` | Errors and warnings |
-| `<leader>st` | TODO / FIXME / HACK comments |
-| `<leader>sk` | Keymaps |
-| `<leader>?` | Docs (Guide / Cheatsheet / Setup) |
-| `<leader>sh` | Neovim help |
-| `<leader>sn` | Files in this config |
-| `<leader>sr` | Resume last search |
+| `<leader>sf` | Find a file by name |
+| `<leader>sg` | Search text across the project |
+| `<leader>sw` | Search for the word under the cursor |
+| `<leader>/` | Search inside the current file |
+| `<leader>s.` | Open a recently used file |
+| `<leader>sd` or `<leader>xx` | List all errors and warnings |
+| `<leader>st` | List TODO, FIXME and similar comments |
+| `<leader>sk` | Search key bindings |
+| `<leader>sh` | Search Neovim's help |
+| `<leader>sn` | Search the configuration files |
+| `<leader>sr` | Reopen the last search |
+| `<leader>?` | Open the documentation menu |
 
-### Code
+### Code and language servers
 | Key | Action |
 |---|---|
-| `grd` | Go to definition |
-| `grr` | References |
-| `gri` | Implementation |
-| `grt` | Type definition |
-| `grD` | Declaration |
-| `grn` | Rename |
-| `gra` | Code action / quick fix |
-| `gO` / `gW` | Symbols in file / in project |
-| `K` | Hover docs |
-| `[d` / `]d` | Previous / next error |
-| `<leader>f` | Format |
-| `<leader>uh` | Inlay hints on/off |
-| `<C-Space>` / `<C-y>` / `<C-n>` `<C-p>` | Completion: open / accept / move |
+| `K` | Show documentation for the symbol under the cursor |
+| `grd` | Go to the definition |
+| `grr` | List all references |
+| `gri` | Go to the implementation |
+| `grt` | Go to the type definition |
+| `grD` | Go to the declaration |
+| `grn` | Rename a symbol everywhere |
+| `gra` | Show quick fixes and code actions |
+| `gO` / `gW` | List symbols in the file / in the project |
+| `]d` / `[d` | Next / previous error |
+| `<leader>f` | Format the file |
+| `<leader>uh` | Turn inline type hints on and off |
+| `<C-Space>` | Open the completion list |
+| `<C-y>` | Accept a completion |
+| `<C-n>` / `<C-p>` | Next / previous completion |
 
 ### Editing
 | Key | Action |
 |---|---|
-| `<A-j>` / `<A-k>` | Move line or selection down / up |
-| `sa` / `sd` / `sr` | Surround add / delete / replace, e.g. `saiw"` |
-| `ci(`, `da"`, `vaf`... | Text objects |
-| `<Esc>` | Clear search highlight |
-| `Ctrl-v` | Block select. Example: `Ctrl-v`, select lines, `I`, type `// `, `Esc` |
-| (automatic) | 2-space indent for new files. Existing files keep their style |
+| `gcc` / `gc` | Comment or uncomment the line / the selection |
+| `<A-j>` / `<A-k>` | Move the line or selection down / up |
+| `sa` / `sd` / `sr` | Add / delete / replace surrounding characters, for example `saiw"` |
+| `<C-v>` | Select a rectangular block |
+| `<Esc>` | Clear search highlighting |
 
 ### Terminals
 | Key | Action |
 |---|---|
-| `<leader>t` | Terminal 1 |
-| `2<leader>t`, `3<leader>t` | Terminal 2, 3... |
-| `<C-\>` | Toggle terminal (also from inside it) |
-| `<leader>tf` | Floating terminal |
-| `<leader>tl` | List of terminals |
+| `<leader>t` | Open or hide terminal 1 |
+| `2<leader>t`, `3<leader>t` | Open or hide terminal 2, 3, and so on |
+| `<leader>tf` | Open a floating terminal |
+| `<leader>tl` | Choose from all open terminals |
+| `<C-\>` | Open or hide terminals, also from inside a terminal |
 | `<Esc><Esc>` | Leave terminal typing mode |
 
 ### Git
 | Key | Action |
 |---|---|
-| `<leader>gg` | LazyGit: stage, commit, push, branches, graph, conflicts |
-| `<leader>ge` | Changed-files panel |
+| `<leader>gg` | Open lazygit |
+| `<leader>ge` | Show changed files in the file explorer |
 | `]c` / `[c` | Next / previous change |
-| `<leader>hp` | Preview change |
-| `<leader>hs` / `<leader>hr` | Stage / undo change |
-| `<leader>hS` / `<leader>hR` | Stage / undo whole file |
-| `<leader>hb` | Blame line |
-| `<leader>ub` | Inline blame on/off |
-| `<leader>hd` / `<leader>hD` | Diff vs staged / vs last commit |
+| `<leader>hp` | Preview the change on the current line |
+| `<leader>hs` / `<leader>hr` | Stage / undo the change on the current line |
+| `<leader>hS` / `<leader>hR` | Stage / undo all changes in the file |
+| `<leader>hb` | Show who last changed the line |
+| `<leader>ub` | Show that information on every line |
+| `<leader>hd` / `<leader>hD` | Compare with the staged version / the last commit |
 
-### Debugger (Go, Rust, JS/TS, Python, Swift, C/C++)
-| Key | Action |
-|---|---|
-| `<leader>b` or `<F9>` | Breakpoint |
-| `<F5>` or `<leader>dc` | Start / continue |
-| `<F10>` or `<leader>dn` | Step over |
-| `<F11>` or `<leader>di` | Step into |
-| `<S-F11>` or `<leader>do` | Step out |
-| `<leader>du` | Debug panels on/off |
-| `<leader>dq` | Stop |
-
-### AI Autocomplete (off until you turn it on)
-| Key | Action |
-|---|---|
-| `<leader>ai` | On/off for this file |
-| `<A-a>` | Accept |
-| `<A-]>` / `<A-[>` | Next / previous suggestion |
-| `<A-e>` | Dismiss |
-
-Provider settings (environment variables):
-
-| `MINUET_PROVIDER` | API key variable | Default model |
+### Debugger
+| Function key | Leader key | Action |
 |---|---|---|
-| `kimi` (default) | `MOONSHOT_API_KEY` | `kimi-k2-turbo-preview` |
-| `claude` | `ANTHROPIC_API_KEY` | `claude-haiku-5-5` |
-| `openrouter` | `OPENROUTER_API_KEY` | `moonshotai/kimi-k2` |
+| `<F9>` | `<leader>b` | Set or remove a breakpoint |
+| `<F5>` | `<leader>dc` | Start, or continue to the next breakpoint |
+| `<F10>` | `<leader>dn` | Step over the current line |
+| `<F11>` | `<leader>di` | Step into a function |
+| `<S-F11>` | `<leader>do` | Step out of the current function |
+| | `<leader>du` | Show or hide the debug panels |
+| | `<leader>dq` | Stop debugging |
 
-Other model: set `MINUET_MODEL`, e.g. `MINUET_MODEL=claude-sonnet-5-5`.
-
-### Sessions, Database, Notes
+### AI autocompletion
 | Key | Action |
 |---|---|
-| `<leader>qs` | Restore session for this folder |
-| `<leader>ql` | Restore last session |
-| `<leader>db` | Database panel. Add a connection with `A` |
-| `<leader>n` | Open `~/notes/todo.md`. Set `NOTES_DIR` for another folder |
+| `<leader>ai` | Turn suggestions on or off for the current file |
+| `<A-a>` | Accept the suggestion |
+| `<A-]>` / `<A-[>` | Next / previous suggestion |
+| `<A-e>` | Dismiss the suggestion |
 
----
+The provider and API key are set with environment variables, as described in [SETUP.md](SETUP.md#enabling-ai-autocompletion-optional).
 
-## Plugin List
+### Sessions, database and notes
+| Key | Action |
+|---|---|
+| `<leader>qs` | Restore the session for the current folder and Git branch |
+| `<leader>ql` | Restore the most recent session |
+| `<leader>db` | Open the database panel. Press `A` in it to add a connection |
+| `<leader>n` | Open `todo.md` in the notes folder (`~/notes`, or the folder set in `NOTES_DIR`) |
 
-- **Remove a plugin:** delete its line from `vim.pack.add { ... }` and its setup/keymaps in the file shown, restart, then run `:lua vim.pack.del({'name'})`.
-- **Add a plugin:** add `gh 'owner/repo'` to `vim.pack.add` in the right file and call its `setup()`.
-- **Update plugins:** `:lua vim.pack.update()`, then commit `nvim-pack-lock.json`.
+## Plugins
 
-### Core: `init.lua`
+Plugins are installed by Neovim's built-in plugin manager, `vim.pack`, and their versions are recorded in `nvim-pack-lock.json`. Each table lists the plugins defined in one configuration file.
+
+| Task | Steps |
+|---|---|
+| Add a plugin | Add `gh 'owner/repo'` to the `vim.pack.add` list in the relevant file, then call the plugin's `setup()` |
+| Remove a plugin | Delete it from `vim.pack.add` along with its setup and key bindings, restart Neovim, and run `:lua vim.pack.del({ 'plugin-name' })` |
+| Update all plugins | Run `:lua vim.pack.update()`, confirm with `:write`, and commit `nvim-pack-lock.json` |
+
+### Core plugins (`init.lua`)
 | Plugin | Purpose |
 |---|---|
-| `guess-indent.nvim` | Detects each file's indentation |
-| `gitsigns.nvim` | Git change marks, stage/undo changes, blame |
-| `which-key.nvim` | Key help popup |
-| `mini.nvim` | Text objects, surround, status bar, start screen |
-| `telescope.nvim` (+ `plenary`, `ui-select`, `fzf-native`) | Search files, text, symbols |
-| `nvim-lspconfig`, `mason.nvim`, `mason-lspconfig`, `mason-tool-installer` | Language servers, installed from `languages.lua` |
-| `fidget.nvim` | Language server loading progress |
-| `conform.nvim` | Format on save |
-| `blink.cmp` + `LuaSnip` | Autocomplete and snippets |
-| `nvim-treesitter` | Syntax colors and indentation |
+| `telescope.nvim`, with `plenary.nvim`, `telescope-ui-select.nvim` and `telescope-fzf-native.nvim` | Search for files, text, symbols and more |
+| `nvim-lspconfig` | Configures the language servers |
+| `mason.nvim`, `mason-lspconfig.nvim`, `mason-tool-installer.nvim` | Installs language servers, formatters and debuggers automatically |
+| `conform.nvim` | Formats files on save |
+| `blink.cmp` and `LuaSnip` | Autocompletion and code snippets |
+| `nvim-treesitter` | Syntax highlighting and indentation |
+| `gitsigns.nvim` | Git change markers and per-line Git actions |
+| `which-key.nvim` | Popup listing the keys available after `Space` |
+| `mini.nvim` | Text objects, surround editing, status bar and start screen |
+| `fidget.nvim` | Shows language server progress |
+| `guess-indent.nvim` | Detects the indentation style of each file |
 
-### UI: `lua/custom/ide.lua`
+### Interface plugins (`lua/custom/ide.lua`)
 | Plugin | Purpose |
 |---|---|
-| `catppuccin` | Theme (mocha) |
-| `neo-tree.nvim` (+ `nui`, `nvim-web-devicons`) | File explorer and changed-files panel |
+| `catppuccin` | Color theme (Mocha) |
+| `neo-tree.nvim`, with `nui.nvim` and `nvim-web-devicons` | File explorer with Files, Buffers and Git views |
 | `bufferline.nvim` | File tabs |
-| `aerial.nvim` | Outline sidebar |
-| `nvim-autopairs` | Closes `()`, `{}`, `""` |
-| `indent-blankline.nvim` | Indent guides |
+| `aerial.nvim` | Outline of functions and types |
+| `nvim-autopairs` | Closes brackets and quotes automatically |
+| `indent-blankline.nvim` | Indentation guides |
 
-### Tools: `lua/custom/extra.lua`
+### Workflow plugins (`lua/custom/extra.lua`)
 | Plugin | Purpose |
 |---|---|
-| `toggleterm.nvim` | Terminals |
-| `persistence.nvim` | Sessions |
-| `vim-dadbod` + `vim-dadbod-ui` | Database client |
-| `lazygit.nvim` | LazyGit |
-| `todo-comments.nvim` | TODO / FIXME / HACK highlight and search |
-| `nvim-dap` + `nvim-dap-ui` + `nvim-nio` | Debugger for all languages |
-| `minuet-ai.nvim` | AI autocomplete |
+| `toggleterm.nvim` | Numbered and floating terminals |
+| `persistence.nvim` | Saves and restores sessions |
+| `lazygit.nvim` | Opens lazygit inside Neovim |
+| `vim-dadbod` and `vim-dadbod-ui` | Database client |
+| `todo-comments.nvim` | Highlights and lists TODO and similar comments |
+| `nvim-dap`, `nvim-dap-ui` and `nvim-nio` | Debugger and its panels |
+| `minuet-ai.nvim` | AI autocompletion |
 
-### Languages
-Mason installs the servers, formatters and debuggers from `lua/custom/languages.lua`. Each language turns on when its toolchain is installed.
+Plugins that serve a single language are listed with that language below.
 
-**Go** (Fiber, Gin, swag...)
-- Code: gopls
-- Format: goimports
-- Debug: delve + plugin `nvim-dap-go`
-- Needs: `go`
+## Languages
 
-**Rust**
-- Code: rust-analyzer
-- Format: rustfmt
-- Debug: codelldb
-- Needs: `cargo` (rustup)
+Languages are defined in `lua/custom/languages.lua`. At startup, the configuration checks whether each language's toolchain is installed. When it is, the language's server is started for matching files, and Mason installs the listed tools. When it is not, the language is skipped without errors.
 
-**JavaScript / TypeScript** (Next.js, React, React Native, Tailwind)
-- Code: ts_ls, eslint, tailwindcss
-- Format: prettier
-- Debug: js-debug-adapter
-- Plugin: `nvim-ts-autotag` (closes and renames HTML/JSX tags)
-- Needs: `node`
+When a language has no dedicated formatter, its language server formats the file on save.
 
-**Python**
-- Code: pyright, ruff
-- Format: ruff
-- Debug: debugpy
-- Needs: `python` or `python3`
+### Go
+| Component | Tool |
+|---|---|
+| Language server | gopls |
+| Formatter | goimports (formats and manages imports) |
+| Debugger | delve, set up by the `nvim-dap-go` plugin |
+| Requires | Go |
 
-**PHP** (Composer included)
-- Code and format: intelephense
-- Needs: `php`
+### Rust
+| Component | Tool |
+|---|---|
+| Language server | rust-analyzer |
+| Formatter | rustfmt |
+| Debugger | codelldb |
+| Requires | Rust (`cargo`, installed with rustup) |
 
-**C / C++**
-- Code and format: clangd
-- Debug: codelldb
-- Needs: `clang`, `gcc`, `cl` or `cmake`
+### JavaScript and TypeScript
+Covers Next.js, React, React Native and Tailwind CSS projects.
 
-**C# / .NET**
-- Code and format: roslyn_ls
-- Needs: .NET SDK
+| Component | Tool |
+|---|---|
+| Language servers | ts_ls; eslint, in projects with an ESLint config file; tailwindcss, in projects that use Tailwind CSS |
+| Formatter | prettier |
+| Debugger | js-debug-adapter |
+| Plugin | `nvim-ts-autotag`, which closes and renames HTML, JSX and TSX tags |
+| Requires | Node.js |
 
-**Swift / iOS**
-- Code: sourcekit-lsp
-- Format: swift format
-- Debug: codelldb
-- Needs: `swift` (Xcode on Mac)
+### Python
+| Component | Tool |
+|---|---|
+| Language servers | pyright and ruff |
+| Formatter | ruff |
+| Debugger | debugpy |
+| Requires | Python 3 |
 
-**Kotlin / KMP / Android**
-- Code: kotlin_lsp
-- Format: ktlint
-- Needs: `java` (JDK)
+### PHP
+| Component | Tool |
+|---|---|
+| Language server and formatter | intelephense, which also reads Composer dependencies |
+| Requires | PHP |
 
-**Lua**
-- Code: lua_ls
-- Format: stylua
-- Always on
+### C and C++
+| Component | Tool |
+|---|---|
+| Language server and formatter | clangd, which uses the project's `.clang-format` file when present |
+| Debugger | codelldb |
+| Requires | A C/C++ compiler (Clang, GCC or MSVC) or CMake |
 
-**SQL**
-- Plugin: `vim-dadbod-completion` (table and column autocomplete)
+### C#
+| Component | Tool |
+|---|---|
+| Language server and formatter | roslyn_ls |
+| Requires | .NET SDK |
 
-**Markdown**
-- Plugin: `render-markdown.nvim` (formatted view)
+### Swift
+| Component | Tool |
+|---|---|
+| Language server | sourcekit-lsp |
+| Formatter | swift format |
+| Debugger | codelldb |
+| Requires | Swift toolchain (included with Xcode on macOS) |
 
----
+### Kotlin
+Covers Kotlin, Kotlin Multiplatform and Android projects.
 
-Install and check: [SETUP.md](SETUP.md). How to use each feature: [GUIDE.md](GUIDE.md).
-Go Swagger: open a terminal with `<leader>t` and run `swag init`.
+| Component | Tool |
+|---|---|
+| Language server | kotlin_lsp |
+| Formatter | ktlint |
+| Requires | Java Development Kit (JDK) |
+
+### Lua
+Used for this configuration itself, so it is always enabled.
+
+| Component | Tool |
+|---|---|
+| Language server | lua_ls |
+| Formatter | stylua |
+
+### SQL
+| Component | Tool |
+|---|---|
+| Plugin | `vim-dadbod-completion`, which suggests table and column names in database queries |
+
+### Markdown
+| Component | Tool |
+|---|---|
+| Plugin | `render-markdown.nvim`, which displays Markdown formatted, with headings, checkboxes and tables |
+
+## Related tools
+
+Go projects that use Swagger generate documentation with the `swag` command-line tool. Run it in a terminal (`Space t`), for example `swag init`.

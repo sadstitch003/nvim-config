@@ -107,7 +107,7 @@ starter.setup {
     item('Notes / todo       Space n', function() vim.api.nvim_feedkeys(vim.keycode '<leader>n', 'm', false) end, 'Project'),
     item('Guide (how-to)     Space ?', function() open_doc 'GUIDE.md' end, 'Help'),
     item('Cheatsheet (keys)', function() open_doc 'CHEATSHEET.md' end, 'Help'),
-    item('Setup checklist', function() open_doc 'SETUP.md' end, 'Help'),
+    item('Setup guide', function() open_doc 'SETUP.md' end, 'Help'),
     item('Mason (tools)', 'Mason', 'Help'),
     item('Quit', 'qa', 'Help'),
   },
@@ -124,7 +124,7 @@ if not vim.uv.fs_stat(welcome_marker) then
       vim.fn.mkdir(vim.fn.stdpath 'state', 'p')
       vim.fn.writefile({}, welcome_marker)
       open_doc 'SETUP.md'
-      vim.notify('Setup checklist: start at step 3. Docs: Space ?', vim.log.levels.INFO)
+      vim.notify('Restart Neovim when Mason finishes installing, then follow "Verifying the installation". Docs: Space ?', vim.log.levels.INFO)
     end),
   })
 end
