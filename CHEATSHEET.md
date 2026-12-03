@@ -95,6 +95,7 @@ Running `nvim` with no file shows a start screen with shortcuts.
 | `sa` / `sd` / `sr` | Surround add / delete / replace (e.g. `saiw"`) |
 | `ci(`, `da"`, `vaf`... | Smart text objects (mini.ai) |
 | `<Esc>` | Clear search highlight |
+| `Ctrl-v` | Block (column) select, to edit many lines at once. On Windows Terminal use `Ctrl-q`, because the terminal uses `Ctrl-v` for paste |
 | (automatic) | New files indent with 2 spaces; existing files keep their own style (Go uses tabs) |
 
 ### Terminals (for CLI AI agents)
@@ -120,7 +121,7 @@ Running `nvim` with no file shows a start screen with shortcuts.
 | `<leader>ub` | Toggle inline blame |
 | `<leader>hd` / `<leader>hD` | Diff vs index / vs last commit |
 
-### Debugger (Go, Rust, JS/TS, Python)
+### Debugger (Go, Rust, JS/TS, Python, Swift, C/C++)
 | Key | Action |
 |---|---|
 | `<leader>b` or `<F9>` | Toggle breakpoint |
@@ -186,7 +187,6 @@ To **update** all plugins, run `:lua vim.pack.update()`, then commit `nvim-pack-
 | `bufferline.nvim` | File tabs at the top |
 | `aerial.nvim` | Function/struct outline sidebar |
 | `nvim-autopairs` | Auto-closes `()`, `{}`, `""` |
-| `nvim-ts-autotag` | Auto-closes and renames HTML/JSX/TSX tags |
 | `indent-blankline.nvim` | Indent guides |
 
 ### Tools: `lua/custom/extra.lua`
@@ -194,12 +194,23 @@ To **update** all plugins, run `:lua vim.pack.update()`, then commit `nvim-pack-
 |---|---|
 | `toggleterm.nvim` | Multiple terminals (for AI CLI agents) |
 | `persistence.nvim` | Per-folder sessions |
-| `vim-dadbod` + `-ui` + `-completion` | Database client |
+| `vim-dadbod` + `vim-dadbod-ui` | Database client |
 | `lazygit.nvim` | LazyGit inside Neovim |
 | `todo-comments.nvim` | Highlights and searches TODO/FIXME/HACK |
-| `render-markdown.nvim` | Nicely rendered Markdown for notes |
-| `nvim-dap` + `nvim-dap-ui` + `nvim-nio` + `nvim-dap-go` | Visual debugger |
+| `nvim-dap` + `nvim-dap-ui` + `nvim-nio` | Visual debugger for all languages (adapters per language are in the table below) |
 | `minuet-ai.nvim` | Inline AI autocomplete (Kimi / Claude / OpenRouter) |
+
+### Language-specific plugins
+These only do something for one language or file type. Remove them if you stop using that language.
+
+| Plugin | Only for | Purpose | File |
+|---|---|---|---|
+| `nvim-dap-go` | Go | Go debugger setup (uses delve). Adds "Debug" and "Debug test" to `F5` | `extra.lua` |
+| `nvim-ts-autotag` | HTML, JSX, TSX | Auto-closes and renames tags | `ide.lua` |
+| `vim-dadbod-completion` | SQL | Table and column autocomplete in SQL buffers | `extra.lua` |
+| `render-markdown.nvim` | Markdown | Formatted view for notes and docs | `extra.lua` |
+
+The other language support (servers, formatters, debug adapters) is not a plugin. Mason installs it from `languages.lua`, shown below.
 
 ### Languages: `lua/custom/languages.lua`
 | Language | LSP | Formatter | Debugger | Turns on when found |
