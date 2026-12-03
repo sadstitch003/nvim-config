@@ -44,7 +44,7 @@ The mouse also works: click, scroll, select, and resize panels.
 ### Mac vs Windows keys
 | Key in these docs | Windows | Mac |
 |---|---|---|
-| `Ctrl` | Ctrl | Control (not Cmd) |
+| `Ctrl` | Ctrl | Control |
 | `Alt` | Alt | Option (turn on "Option as Meta" in your terminal, see SETUP.md) |
 | `F5`, `F9`, `F10`... | F keys | `fn` + F key, or use the `Space d` debug keys |
 | Copy / paste in the terminal (outside Neovim) | `Ctrl+C` / `Ctrl+Shift+V` | `Cmd+C` / `Cmd+V` |

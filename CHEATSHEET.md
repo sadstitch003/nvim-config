@@ -4,7 +4,7 @@
 Search all keymaps: `<leader>sk`. Open the docs (Guide / Cheatsheet / Setup): `<leader>?` or `:Docs`.
 Running `nvim` with no file shows a start screen with shortcuts.
 
-**On Mac:** the keys are the same. Keep using `Ctrl` (not `Cmd`); `Cmd` is for the terminal app itself (`Cmd+C` / `Cmd+V` copy and paste). `Alt` is the `Option` key, which needs "Option as Meta" turned on in your terminal (see SETUP.md). F keys need `fn`, so for debugging the `Space d` keys are easier.
+**On Mac:** the keys are the same. `Ctrl` means the `Control` key. `Alt` is the `Option` key, which needs "Option as Meta" turned on in your terminal (see SETUP.md). F keys need `fn`, so for debugging the `Space d` keys are easier.
 
 ---
 
