@@ -41,6 +41,12 @@ vim.o.scrolloff = 10
 vim.o.confirm = true
 vim.o.termguicolors = true
 
+-- Indent with 2 spaces by default (guess-indent keeps a file's existing style)
+vim.o.expandtab = true
+vim.o.tabstop = 2
+vim.o.shiftwidth = 2
+vim.o.softtabstop = 2
+
 vim.filetype.add { extension = { gotmpl = 'gotmpl' } }
 
 -- [[ Basic keymaps & diagnostics ]] -----------------------------------------
@@ -77,7 +83,9 @@ vim.api.nvim_create_autocmd('PackChanged', {
       if r.code ~= 0 then vim.notify(('Build failed for %s:\n%s'):format(name, r.stderr ~= '' and r.stderr or r.stdout), vim.log.levels.ERROR) end
     end
     if name == 'telescope-fzf-native.nvim' and vim.fn.executable 'make' == 1 then
-      build { 'make' }
+      -- Windows without gcc: use zig as the C compiler if available
+      local use_zig = vim.fn.has 'win32' == 1 and vim.fn.executable 'gcc' == 0 and vim.fn.executable 'zig' == 1
+      build(use_zig and { 'make', 'CC=zig cc' } or { 'make' })
     elseif name == 'LuaSnip' and vim.fn.has 'win32' ~= 1 and vim.fn.executable 'make' == 1 then
       build { 'make', 'install_jsregexp' }
     elseif name == 'nvim-treesitter' then

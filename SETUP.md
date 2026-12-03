@@ -12,6 +12,8 @@ How to install this config on a new machine (Windows or macOS), check it works, 
 winget install Neovim.Neovim Git.Git BurntSushi.ripgrep.MSVC sharkdp.fd tree-sitter.tree-sitter-cli
 winget install OpenJS.NodeJS.LTS          # needed by Mason + JS/TS tools
 winget install JesseDuffield.lazygit      # git UI (<leader>gg)
+winget install zig.zig                    # C compiler for syntax parsers + fast search
+winget install ezwinports.make --scope user   # builds the fast search sorter
 
 # Languages you use (install only what you need)
 winget install GoLang.Go

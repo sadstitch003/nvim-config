@@ -95,6 +95,7 @@ Running `nvim` with no file shows a start screen with shortcuts.
 | `sa` / `sd` / `sr` | Surround add / delete / replace (e.g. `saiw"`) |
 | `ci(`, `da"`, `vaf`... | Smart text objects (mini.ai) |
 | `<Esc>` | Clear search highlight |
+| (automatic) | New files indent with 2 spaces; existing files keep their own style (Go uses tabs) |
 
 ### Terminals (for CLI AI agents)
 | Key | Action |
