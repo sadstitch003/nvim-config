@@ -1,5 +1,5 @@
 -- ============================================================================
--- init.lua — core editor setup (based on kickstart.nvim, Neovim 0.12+ vim.pack)
+-- init.lua: core editor setup (based on kickstart.nvim, Neovim 0.12+ vim.pack)
 --
 --   lua/custom/languages.lua  -> add/remove languages (LSP, formatter, parsers)
 --   lua/custom/ide.lua        -> VS Code-like UI (theme, tree, tabs, outline...)

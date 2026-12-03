@@ -1,7 +1,7 @@
 -- ============================================================================
--- ide.lua — VS Code-like UI & editing ergonomics
---   theme · file tree (+ git panel) · file tabs · outline · autopairs/autotag
---   indent guides · move lines · auto-reload files · notes
+-- ide.lua: VS Code-like UI and editing helpers
+--   theme, file tree (+ git panel), file tabs, outline, autopairs/autotag,
+--   indent guides, move lines, auto-reload files, notes, start screen, docs
 -- ============================================================================
 
 local function gh(repo) return 'https://github.com/' .. repo end
@@ -111,7 +111,7 @@ starter.setup {
     item('Mason (tools)', 'Mason', 'Help'),
     item('Quit', 'qa', 'Help'),
   },
-  footer = 'Press Space and wait to see every key  ·  Space ? opens the docs anytime',
+  footer = 'Press Space and wait to see every key. Space ? opens the docs.',
   content_hooks = { starter.gen_hook.adding_bullet(), starter.gen_hook.aligning('center', 'center') },
 }
 

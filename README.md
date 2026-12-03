@@ -1,14 +1,14 @@
 # My Neovim IDE
 
 Cross-platform (Windows + macOS) Neovim 0.12+ setup based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim), using the built-in `vim.pack` plugin manager.
-It's a VS Code-like editor for Go, Rust, TypeScript/Next.js/Tailwind and Python/PHP, built to work alongside CLI AI agents.
+It's a VS Code-like editor for Go, Rust, TypeScript (Next.js, React Native, Tailwind), Python, PHP, C/C++, C#, Swift and Kotlin, built to work alongside CLI AI agents.
 
 ## Docs
 
-| File | Read it when… |
+| File | Read it when... |
 |---|---|
 | [SETUP.md](SETUP.md) | Installing on a new PC/Mac, checking it works, fixing problems, syncing devices |
-| [GUIDE.md](GUIDE.md) | Learning what's included and how to do things (open project, search, git, debug, DB, notes…) |
+| [GUIDE.md](GUIDE.md) | Learning what's included and how to do things (open project, search, git, debug, DB, notes...) |
 | [CHEATSHEET.md](CHEATSHEET.md) | Quickly looking up a key, or which plugin does what |
 
 ## Quick install

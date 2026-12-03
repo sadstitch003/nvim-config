@@ -13,7 +13,7 @@ What this setup can do and how to use it day to day.
 |---|---|---|
 | File explorer | VS Code-style tree on the left (Files / Buffers / Git tabs) | `\` |
 | File tabs | Open files as tabs at the top | `Shift-h` / `Shift-l` |
-| Fuzzy search | Find files, text in the project, symbols, recent files | `Space s …` |
+| Fuzzy search | Find files, text in the project, symbols, recent files | `Space s ...` |
 | Outline | List of functions/structs/classes on the right | `Space o` |
 | Language smarts | Autocomplete, go-to-definition, rename, errors inline (Go, Rust, TS/JS/Next.js/React Native, Tailwind, Python, PHP, C/C++, C#, Swift, Kotlin/KMP, Lua) | `grd`, `grn`, `K` |
 | Format on save | gofmt / rustfmt / prettier / ruff / stylua | automatic, or `Space f` |
@@ -22,7 +22,7 @@ What this setup can do and how to use it day to day.
 | Auto-reload | Files changed by AI agents refresh by themselves | automatic |
 | Git | Change markers in the gutter, LazyGit, changed-files panel | `Space g g` |
 | Debugger | Breakpoints and stepping for Go / Rust / JS-TS / Python | `F9`, `F5` |
-| Database client | Connect to Postgres/MySQL/SQLite…, run queries | `Space d b` |
+| Database client | Connect to Postgres/MySQL/SQLite..., run queries | `Space d b` |
 | Sessions | Reopen a project exactly how you left it | `Space q s` |
 | Notes & TODOs | Markdown notes with nice rendering; TODO comment search | `Space n`, `Space s t` |
 | AI autocomplete | Optional inline suggestions (Kimi / Claude / OpenRouter) | `Space a i` |
@@ -34,7 +34,7 @@ What this setup can do and how to use it day to day.
 ### Modes (the one thing to understand)
 | Mode | For | Enter | Leave |
 |---|---|---|---|
-| Normal | Moving & commands (default) | `Esc` | — |
+| Normal | Moving & commands (default) | `Esc` | (you are already here) |
 | Insert | Typing text | `i` (before cursor), `a` (after), `o` (new line) | `Esc` |
 | Visual | Selecting | `v` (chars), `V` (lines), `Ctrl-v` (block; on Windows Terminal use `Ctrl-q`, since `Ctrl-v` pastes) | `Esc` |
 | Command | `:` commands | `:` | `Esc` / `Enter` |
@@ -68,7 +68,7 @@ The folder you open becomes the project root. Search, grep and LSP all work from
 
 ## Find things
 
-| I want to… | Key |
+| I want to... | Key |
 |---|---|
 | Open a file by name | `Space s f`, type part of the name, `Enter` |
 | Search text in the whole project | `Space s g`, type the text |
@@ -84,8 +84,8 @@ Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to
 
 ### Find & replace
 - In the current file: `:%s/old/new/g` (add `c` at the end to confirm each one: `/gc`)
-- In the whole project: `Space s g` → search `old` → `Ctrl-q` (sends results to a list) → `:cdo s/old/new/g | update`
-- Rename a variable/function everywhere (safer): put the cursor on it → `grn`
+- In the whole project: search with `Space s g`, press `Ctrl-q` to send the results to a list, then run `:cdo s/old/new/g | update`
+- Rename a variable/function everywhere (safer): put the cursor on it and press `grn`
 
 ---
 
@@ -102,7 +102,7 @@ Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to
 | `H` | Show/hide hidden files |
 | `/` | Filter the tree |
 | `s` / `S` | Open in vertical / horizontal split |
-| `<` / `>` | Switch tabs: Files → Buffers → Git |
+| `<` / `>` | Switch between the Files, Buffers and Git tabs |
 | `?` | Show all tree keys |
 
 ### Windows & splits
@@ -125,8 +125,8 @@ Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to
 
 ## Terminals & AI agents
 
-1. `Space t` opens terminal 1 at the bottom. Run your AI CLI (e.g. `claude`, `kimi`…) there.
-2. `2 Space t` opens a second, separate terminal (for a dev server, tests…). `3 Space t` opens a third, and so on.
+1. `Space t` opens terminal 1 at the bottom. Run your AI CLI (e.g. `claude`, `kimi`...) there.
+2. `2 Space t` opens a second, separate terminal (for a dev server, tests...). `3 Space t` opens a third, and so on.
 3. `Space t f` opens a floating terminal. `Space t l` picks from a list of open terminals.
 4. `Esc Esc` leaves typing mode in the terminal, so you can scroll, copy, or move to another window with `Ctrl-k`. Press `i` to type again.
 5. Files the agent edits **reload automatically** in your tabs, and the file tree updates by itself.
@@ -141,27 +141,27 @@ Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to
 | Preview a change | `Space h p` on a changed line |
 | Undo a change | `Space h r` |
 | Stage / commit / push / branches / log graph | `Space g g` opens LazyGit: `space` stage, `c` commit, `P` push, `p` pull, `?` help, `q` quit |
-| Merge conflicts | In LazyGit, open the conflicted file → pick ours/theirs per conflict |
+| Merge conflicts | In LazyGit, open the conflicted file and pick ours or theirs for each conflict |
 | Who wrote this line | `Space h b` (or `Space u b` for always-on blame) |
 
 ---
 
 ## Debugging
 
-1. Put the cursor on a line → `F9` (or `Space b`) to add a breakpoint.
+1. Put the cursor on a line and press `F9` (or `Space b`) to add a breakpoint.
 2. `F5` to start. Pick a configuration if asked.
 3. Step with `F10` (over), `F11` (into), `Shift-F11` (out). `F5` continues.
 4. The debug panels (variables, stack, watches) open automatically. `Space d u` toggles them, `Space d q` stops.
 
 | Language | How to start |
 |---|---|
-| Go | Open a `.go` file → `F5` → "Debug" (or "Debug test") |
-| Rust | `cargo build` first → `F5` → pick the binary in `target/debug/` |
-| JS / TS file | `F5` → "Launch current file" |
-| Next.js | Start the server with `NODE_OPTIONS=--inspect next dev` (Windows PowerShell: `$env:NODE_OPTIONS="--inspect"; npx next dev`) → `F5` → "Attach to process" |
-| Python | `F5` → "Launch current file" |
-| Swift | `swift build` first → `F5` → pick the binary in `.build/debug/` |
-| C / C++ | Build with debug info (`-g`, or CMake Debug) → `F5` → pick the program |
+| Go | Open a `.go` file, press `F5`, choose "Debug" (or "Debug test") |
+| Rust | Run `cargo build` first, press `F5`, pick the binary in `target/debug/` |
+| JS / TS file | Press `F5`, choose "Launch current file" |
+| Next.js | Start the server with `NODE_OPTIONS=--inspect next dev` (Windows PowerShell: `$env:NODE_OPTIONS="--inspect"; npx next dev`), then press `F5` and choose "Attach to process" |
+| Python | Press `F5`, choose "Launch current file" |
+| Swift | Run `swift build` first, press `F5`, pick the binary in `.build/debug/` |
+| C / C++ | Build with debug info (`-g`, or CMake Debug), press `F5`, pick the program |
 | React Native | Use the React Native / Expo dev tools (press `j` in Metro). Not set up inside Neovim |
 
 ---
@@ -173,7 +173,7 @@ Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to
    - `postgres://user:pass@localhost:5432/mydb`
    - `mysql://user:pass@localhost:3306/mydb`
    - `sqlite:C:/path/to/file.db`
-3. Open a table → pick a ready-made query (List, Columns…) or open a new query buffer.
+3. Open a table and pick a ready-made query (List, Columns, etc.) or open a new query buffer.
 4. Write SQL, then **save (`:w`) to run it**. Results open in a split, and table/column names autocomplete.
 
 Connections are stored on this machine only (never pushed to git).
@@ -193,16 +193,16 @@ Connections are stored on this machine only (never pushed to git).
 
 Off by default so it never gets in the way of your CLI agents.
 `Space a i` turns it on for the current file. Grey suggestions appear while typing: `Alt-a` accepts, `Alt-]` / `Alt-[` cycle, `Alt-e` dismisses.
-Setting up keys and providers: [SETUP.md → AI keys](SETUP.md#5-optional-ai-autocomplete-keys).
+Setting up keys and providers: [the AI keys section of SETUP.md](SETUP.md#5-optional-ai-autocomplete-keys).
 
 ---
 
 ## Customizing
 
-| I want to… | Edit |
+| I want to... | Edit |
 |---|---|
 | Add / remove a language | `lua/custom/languages.lua` (copy a block, restart) |
-| Change UI plugins (tree, tabs, theme…) | `lua/custom/ide.lua` |
+| Change UI plugins (tree, tabs, theme...) | `lua/custom/ide.lua` |
 | Change tools (terminal, git, DB, debugger, AI) | `lua/custom/extra.lua` |
 | Change basic options / core plugins | `init.lua` |
 | Open the config quickly | `Space s n` |

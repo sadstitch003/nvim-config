@@ -1,7 +1,7 @@
 -- ============================================================================
--- extra.lua — workflow tools
---   terminals · sessions · database · lazygit · TODO comments · markdown
---   debugger (Go / Rust / JS-TS / Python) · inline AI autocomplete
+-- extra.lua: workflow tools
+--   terminals, sessions, database, lazygit, TODO comments, markdown,
+--   debugger, inline AI autocomplete
 -- ============================================================================
 
 local function gh(repo) return 'https://github.com/' .. repo end

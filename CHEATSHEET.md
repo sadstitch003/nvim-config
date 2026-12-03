@@ -6,9 +6,9 @@ Running `nvim` with no file shows a start screen with shortcuts.
 
 ---
 
-## How do I…? (quick answers when stuck)
+## How do I...? (quick answers when stuck)
 
-| I want to… | Do this |
+| I want to... | Do this |
 |---|---|
 | Open a project | `cd my-project` then `nvim .` |
 | Reopen what I had open last time | `Space q s` |
@@ -30,7 +30,7 @@ Running `nvim` with no file shows a start screen with shortcuts.
 | Format the file | Save it (or `Space f`) |
 | Open a terminal / a 2nd one | `Space t` / `2 Space t` |
 | Get out of the terminal | `Esc Esc` (back in: `i`) |
-| Commit / push | `Space g g` → `space` stage, `c` commit, `P` push |
+| Commit / push | `Space g g`, then `space` to stage, `c` to commit, `P` to push |
 | See what I changed | `Space g e` (list), `Space h p` (preview line) |
 | Debug | `F9` breakpoint, `F5` start, `F10` step |
 | Query a database | `Space d b` |
@@ -204,20 +204,20 @@ To **update** all plugins, run `:lua vim.pack.update()`, then commit `nvim-pack-
 ### Languages: `lua/custom/languages.lua`
 | Language | LSP | Formatter | Debugger | Turns on when found |
 |---|---|---|---|---|
-| Lua | lua_ls | stylua | – | always |
-| Go (Fiber, Gin, swag…) | gopls | goimports (gofmt + auto imports) | delve | `go` |
+| Lua | lua_ls | stylua | none | always |
+| Go (Fiber, Gin, swag...) | gopls | goimports (gofmt + auto imports) | delve | `go` |
 | Rust | rust_analyzer | rustfmt | codelldb | `cargo` |
 | JS / TS / React / React Native / Next.js / Tailwind | ts_ls, eslint, tailwindcss | prettier | js-debug-adapter | `node` |
 | Python | pyright, ruff | ruff | debugpy | `python3` / `python` |
-| PHP (+ Composer) | intelephense | (LSP) | – | `php` |
+| PHP (+ Composer) | intelephense | (LSP) | none | `php` |
 | C / C++ | clangd | (clangd / .clang-format) | codelldb | a compiler (`clang`/`gcc`/`cl`) or `cmake` |
-| C# / .NET | roslyn_ls | (LSP) | – | the .NET **SDK** (not just the runtime) |
+| C# / .NET | roslyn_ls | (LSP) | none | the .NET **SDK** (not just the runtime) |
 | Swift / iOS | sourcekit-lsp | swift format | codelldb | `swift` (Xcode on Mac, swift.org on Windows) |
-| Kotlin / KMP / Android | kotlin_lsp (JetBrains) | ktlint | – | `java` (a JDK) |
+| Kotlin / KMP / Android | kotlin_lsp (JetBrains) | ktlint | none | `java` (a JDK) |
 
 If a language's tool isn't installed on a machine, that language is skipped quietly. Install the tool and restart, and Mason fills in the rest.
 
 ---
 
 Installing on a new machine and checking it works: [SETUP.md](SETUP.md). Using every feature step by step: [GUIDE.md](GUIDE.md).
-`swag` (Go Swagger) is a CLI. Run it from a terminal (`<leader>t` → `swag init`).
+`swag` (Go Swagger) is a CLI. Run it in a terminal: open one with `<leader>t` and type `swag init`.

@@ -25,7 +25,7 @@ winget install LLVM.LLVM                    # C / C++ (clang)
 # Swift on Windows: https://www.swift.org/install/windows/
 ```
 - **C compiler:** syntax parsers need one. Install *Visual Studio Build Tools* (choose "Desktop development with C++") or run `winget install zig.zig`.
-- **Nerd Font:** download *JetBrainsMono Nerd Font* from https://www.nerdfonts.com, install it, then pick it in Windows Terminal → Settings → your profile → Appearance → Font face.
+- **Nerd Font:** download *JetBrainsMono Nerd Font* from https://www.nerdfonts.com, install it, then choose it as the font in Windows Terminal (Settings, Defaults, Appearance, Font face).
 
 ### macOS (Homebrew)
 ```sh
@@ -39,11 +39,12 @@ brew install rustup && rustup-init
 brew install openjdk@21                   # Kotlin / KMP (Swift + C/C++ come with Xcode)
 brew install --cask dotnet-sdk            # C#
 ```
-> **Important: set the font in your terminal.** Neovim's icons only show with a Nerd Font, and the font is a terminal setting (it is not stored in this repo).
-> - **Terminal.app:** Settings → Profiles → Text → Font → *JetBrainsMono Nerd Font*
-> - **iTerm2:** Settings → Profiles → Text → Font → *JetBrainsMono Nerd Font*
-> - **Ghostty:** add `font-family = JetBrainsMono Nerd Font` to `~/.config/ghostty/config`
-> - **Windows Terminal:** Settings → Defaults → Appearance → Font face → *JetBrainsMono Nerd Font*
+Set the font in your terminal app as well. Neovim's icons only show with a Nerd Font, and the font is a setting of the terminal, not of this repo.
+
+- Terminal.app: open Settings, go to Profiles, then Text, and set the font to JetBrainsMono Nerd Font.
+- iTerm2: open Settings, go to Profiles, then Text, and set the font to JetBrainsMono Nerd Font.
+- Ghostty: add `font-family = JetBrainsMono Nerd Font` to `~/.config/ghostty/config`.
+- Windows Terminal: open Settings, go to Defaults, then Appearance, and set Font face to JetBrainsMono Nerd Font.
 
 ---
 
@@ -57,7 +58,7 @@ git clone https://github.com/sadstitch003/nvim-config.git "$env:LOCALAPPDATA\nvi
 ```sh
 git clone https://github.com/sadstitch003/nvim-config.git ~/.config/nvim
 ```
-> If a config folder already exists, rename it first (e.g. `nvim.bak`).
+If a config folder already exists, rename it first (for example to `nvim.bak`).
 
 ---
 
@@ -74,7 +75,7 @@ git clone https://github.com/sadstitch003/nvim-config.git ~/.config/nvim
 | Check | How | Expected |
 |---|---|---|
 | No startup errors | Open `nvim`, run `:messages` | Empty, or only info messages |
-| Health | `:checkhealth` | No ❌ errors (⚠️ warnings about Java/Ruby/PHP/make/trash are fine) |
+| Health | `:checkhealth` | No ERROR lines. WARNING lines about Java, Ruby, PHP, make or trash are fine |
 | Icons | Press `\` | File tree shows file icons, not boxes |
 | Theme | Look at it | Dark purple-ish Catppuccin Mocha |
 | Language servers | Open a `.go` / `.ts` file, run `:checkhealth vim.lsp` | Lists `gopls` / `ts_ls` as active |
@@ -113,9 +114,9 @@ Optional: `MINUET_MODEL` picks a specific model. Never put keys inside this repo
 
 | Task | Do this |
 |---|---|
-| Pull changes made on another device | `cd` into the config folder → `git pull` → restart nvim → `:lua vim.pack.update(nil, { target = 'lockfile' })` → `:write` (matches plugin versions to the other device) |
-| Update all plugins | In nvim: `:lua vim.pack.update()` → review → `:write` to confirm, then commit `nvim-pack-lock.json` |
-| Update language servers | `:Mason` → press `U` |
+| Pull changes made on another device | In the config folder run `git pull`. Restart nvim, run `:lua vim.pack.update(nil, { target = 'lockfile' })` and confirm with `:write`. This matches plugin versions to the other device |
+| Update all plugins | Run `:lua vim.pack.update()`, review the list, confirm with `:write`, then commit `nvim-pack-lock.json` |
+| Update language servers | Open `:Mason` and press `U` |
 | After changing config | Restart nvim (simplest and safest) |
 
 What syncs through git: all config + pinned plugin versions.
@@ -128,7 +129,7 @@ What stays local per machine (in Neovim's data folder): installed plugins, Mason
 | Problem | Fix |
 |---|---|
 | Icons are boxes / `?` | Terminal isn't using a Nerd Font (step 1) |
-| A language has no autocomplete / errors | Is the language installed (`go version`, `node -v`, `cargo -V`)? Restart nvim → `:Mason` to confirm the server installed. Languages without their tool are skipped on purpose |
+| A language has no autocomplete / errors | Is the language installed (`go version`, `node -v`, `cargo -V`)? Restart nvim and check `:Mason` to confirm the server installed. Languages without their tool are skipped on purpose |
 | `prettier` / `rustfmt` not found | Install Node / rustup, restart nvim |
 | Syntax colors missing for a file type | `:TSInstall <language>` (needs tree-sitter CLI + C compiler) |
 | `<leader>gg` does nothing | Install `lazygit` |
