@@ -777,6 +777,9 @@ do
         },
       },
     },
+    gopls = {},
+    rust_analyzer = {},
+    ts_ls = {},
   }
 
   vim.pack.add {
