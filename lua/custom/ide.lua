@@ -111,7 +111,7 @@ starter.setup {
     item('Mason (tools)', 'Mason', 'Help'),
     item('Quit', 'qa', 'Help'),
   },
-  footer = 'Press Space and wait to see every key. Space ? opens the docs.',
+  footer = 'Keys: press Space and wait. Docs: Space ?',
   content_hooks = { starter.gen_hook.adding_bullet(), starter.gen_hook.aligning('center', 'center') },
 }
 
@@ -124,7 +124,7 @@ if not vim.uv.fs_stat(welcome_marker) then
       vim.fn.mkdir(vim.fn.stdpath 'state', 'p')
       vim.fn.writefile({}, welcome_marker)
       open_doc 'SETUP.md'
-      vim.notify('Welcome! This is the setup checklist (step 3 onward). Open docs anytime with Space ?', vim.log.levels.INFO)
+      vim.notify('Setup checklist: start at step 3. Docs: Space ?', vim.log.levels.INFO)
     end),
   })
 end

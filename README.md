@@ -1,15 +1,17 @@
 # My Neovim IDE
 
-Cross-platform (Windows + macOS) Neovim 0.12+ setup based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim), using the built-in `vim.pack` plugin manager.
-It's a VS Code-like editor for Go, Rust, TypeScript (Next.js, React Native, Tailwind), Python, PHP, C/C++, C#, Swift and Kotlin, built to work alongside CLI AI agents.
+Neovim 0.12+ setup for Windows and macOS, based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim), using the built-in `vim.pack` plugin manager.
+VS Code-like editor for Go, Rust, TypeScript (Next.js, React Native, Tailwind), Python, PHP, C/C++, C#, Swift and Kotlin, with terminals for CLI AI agents.
 
 ## Docs
 
-| File | Read it when... |
+| File | Use it for |
 |---|---|
-| [SETUP.md](SETUP.md) | Installing on a new PC/Mac, checking it works, fixing problems, syncing devices |
-| [GUIDE.md](GUIDE.md) | Learning what's included and how to do things (open project, search, git, debug, DB, notes...) |
-| [CHEATSHEET.md](CHEATSHEET.md) | Quickly looking up a key, or which plugin does what |
+| [SETUP.md](SETUP.md) | Installing, checking, syncing devices, fixing problems |
+| [GUIDE.md](GUIDE.md) | All features and how to use them |
+| [CHEATSHEET.md](CHEATSHEET.md) | Quick answers, all keys, plugins, languages |
+
+In Neovim: `Space ?`
 
 ## Quick install
 
@@ -21,17 +23,17 @@ git clone https://github.com/sadstitch003/nvim-config.git "$env:LOCALAPPDATA\nvi
 # macOS
 git clone https://github.com/sadstitch003/nvim-config.git ~/.config/nvim
 ```
-Install the requirements in [SETUP.md](SETUP.md) first, run `nvim`, wait for installs to finish, then restart it.
+Install the requirements in [SETUP.md](SETUP.md) first. Run `nvim`, wait for installs, restart.
 
 ## Layout
 
 ```
-init.lua                  core: options, LSP, completion, formatting, treesitter, search
-lua/custom/languages.lua  add / remove languages here
-lua/custom/ide.lua        UI: theme, file tree, tabs, outline, editing helpers
-lua/custom/extra.lua      tools: terminals, sessions, DB, git, debugger, AI
+init.lua                  core: options, search, code help, completion, formatting, syntax
+lua/custom/languages.lua  languages
+lua/custom/ide.lua        UI: theme, file tree, tabs, outline, start screen, docs
+lua/custom/extra.lua      tools: terminals, sessions, database, git, debugger, AI
 lua/kickstart/health.lua  :checkhealth kickstart
-nvim-pack-lock.json       pinned plugin versions (same on every device)
+nvim-pack-lock.json       plugin versions
 ```
 
-Private data (DB connections, sessions, undo history, installed tools) stays in Neovim's data folder, outside this repo.
+Kept on each machine, outside this repo: DB connections, sessions, undo history, installed tools.
