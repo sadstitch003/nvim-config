@@ -36,7 +36,7 @@ What this setup can do and how to use it day to day.
 |---|---|---|---|
 | Normal | Moving & commands (default) | `Esc` | (you are already here) |
 | Insert | Typing text | `i` (before cursor), `a` (after), `o` (new line) | `Esc` |
-| Visual | Selecting | `v` (chars), `V` (lines), `Ctrl-v` (block; on Windows Terminal use `Ctrl-q`, since `Ctrl-v` pastes) | `Esc` |
+| Visual | Selecting | `v` (chars), `V` (lines), `Ctrl-v` (block, for editing many lines at once) | `Esc` |
 | Command | `:` commands | `:` | `Esc` / `Enter` |
 
 The mouse also works: click, scroll, select, and resize panels.
@@ -80,7 +80,7 @@ The folder you open becomes the project root. Search, grep and LSP all work from
 | Find a function anywhere | `gW` |
 | Find TODO / FIXME comments | `Space s t` |
 
-Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to open, `Ctrl-v` to open in a side split (on Windows Terminal, `Ctrl-v` pastes, so use `Ctrl-x` for a split below), `Esc` to close.
+Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to open, `Ctrl-v` to open in a side split, `Esc` to close.
 
 ### Find & replace
 - In the current file: `:%s/old/new/g` (add `c` at the end to confirm each one: `/gc`)

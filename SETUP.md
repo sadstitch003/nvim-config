@@ -46,6 +46,8 @@ Set the font in your terminal app as well. Neovim's icons only show with a Nerd 
 - Ghostty: add `font-family = JetBrainsMono Nerd Font` to `~/.config/ghostty/config`.
 - Windows Terminal: open Settings, go to Defaults, then Appearance, and set Font face to JetBrainsMono Nerd Font.
 
+Windows Terminal only: remove its `Ctrl+V` paste shortcut (Settings, Actions, find Paste, delete the `Ctrl+V` key) so `Ctrl-v` reaches Neovim for block selection, like on Mac. Paste in the terminal with `Ctrl+Shift+V` instead. Inside Neovim, `p` pastes from the system clipboard.
+
 ---
 
 ## 2. Clone the config

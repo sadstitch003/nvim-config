@@ -95,7 +95,7 @@ Running `nvim` with no file shows a start screen with shortcuts.
 | `sa` / `sd` / `sr` | Surround add / delete / replace (e.g. `saiw"`) |
 | `ci(`, `da"`, `vaf`... | Smart text objects (mini.ai) |
 | `<Esc>` | Clear search highlight |
-| `Ctrl-v` | Block (column) select, to edit many lines at once. On Windows Terminal use `Ctrl-q`, because the terminal uses `Ctrl-v` for paste |
+| `Ctrl-v` | Block (column) select, to edit many lines at once (e.g. `Ctrl-v`, select lines, `I`, type `// `, `Esc`) |
 | (automatic) | New files indent with 2 spaces; existing files keep their own style (Go uses tabs) |
 
 ### Terminals (for CLI AI agents)
@@ -197,34 +197,71 @@ To **update** all plugins, run `:lua vim.pack.update()`, then commit `nvim-pack-
 | `vim-dadbod` + `vim-dadbod-ui` | Database client |
 | `lazygit.nvim` | LazyGit inside Neovim |
 | `todo-comments.nvim` | Highlights and searches TODO/FIXME/HACK |
-| `nvim-dap` + `nvim-dap-ui` + `nvim-nio` | Visual debugger for all languages (adapters per language are in the table below) |
+| `nvim-dap` + `nvim-dap-ui` + `nvim-nio` | Visual debugger for all languages (each language's debugger is listed under Languages below) |
 | `minuet-ai.nvim` | Inline AI autocomplete (Kimi / Claude / OpenRouter) |
 
-### Language-specific plugins
-These only do something for one language or file type. Remove them if you stop using that language.
+### Languages (grouped)
+Each language lists everything it uses. Language servers, formatters and debuggers are installed by Mason from `lua/custom/languages.lua`. Plugins marked "plugin" are in `extra.lua` or `ide.lua`. A language only turns on when its toolchain (last line) is installed.
 
-| Plugin | Only for | Purpose | File |
-|---|---|---|---|
-| `nvim-dap-go` | Go | Go debugger setup (uses delve). Adds "Debug" and "Debug test" to `F5` | `extra.lua` |
-| `nvim-ts-autotag` | HTML, JSX, TSX | Auto-closes and renames tags | `ide.lua` |
-| `vim-dadbod-completion` | SQL | Table and column autocomplete in SQL buffers | `extra.lua` |
-| `render-markdown.nvim` | Markdown | Formatted view for notes and docs | `extra.lua` |
+**Go** (Fiber, Gin, swag...)
+- Code smarts: gopls
+- Formatter: goimports (gofmt formatting plus auto imports)
+- Debugger: delve, with the `nvim-dap-go` plugin (adds "Debug" and "Debug test")
+- Turns on with: `go`
 
-The other language support (servers, formatters, debug adapters) is not a plugin. Mason installs it from `languages.lua`, shown below.
+**Rust**
+- Code smarts: rust-analyzer
+- Formatter: rustfmt
+- Debugger: codelldb
+- Turns on with: `cargo` (rustup)
 
-### Languages: `lua/custom/languages.lua`
-| Language | LSP | Formatter | Debugger | Turns on when found |
-|---|---|---|---|---|
-| Lua | lua_ls | stylua | none | always |
-| Go (Fiber, Gin, swag...) | gopls | goimports (gofmt + auto imports) | delve | `go` |
-| Rust | rust_analyzer | rustfmt | codelldb | `cargo` |
-| JS / TS / React / React Native / Next.js / Tailwind | ts_ls, eslint, tailwindcss | prettier | js-debug-adapter | `node` |
-| Python | pyright, ruff | ruff | debugpy | `python3` / `python` |
-| PHP (+ Composer) | intelephense | (LSP) | none | `php` |
-| C / C++ | clangd | (clangd / .clang-format) | codelldb | a compiler (`clang`/`gcc`/`cl`) or `cmake` |
-| C# / .NET | roslyn_ls | (LSP) | none | the .NET **SDK** (not just the runtime) |
-| Swift / iOS | sourcekit-lsp | swift format | codelldb | `swift` (Xcode on Mac, swift.org on Windows) |
-| Kotlin / KMP / Android | kotlin_lsp (JetBrains) | ktlint | none | `java` (a JDK) |
+**JavaScript / TypeScript** (Next.js, React, React Native, Tailwind)
+- Code smarts: ts_ls, eslint, tailwindcss
+- Formatter: prettier
+- Debugger: js-debug-adapter
+- Plugin: `nvim-ts-autotag` (auto-closes and renames HTML/JSX/TSX tags)
+- Turns on with: `node`
+
+**Python**
+- Code smarts: pyright, ruff
+- Formatter: ruff
+- Debugger: debugpy
+- Turns on with: `python` or `python3`
+
+**PHP** (Composer projects included)
+- Code smarts and formatting: intelephense
+- Turns on with: `php`
+
+**C / C++**
+- Code smarts and formatting: clangd (uses `.clang-format` if the project has one)
+- Debugger: codelldb
+- Turns on with: a compiler (`clang`, `gcc`, `cl`) or `cmake`
+
+**C# / .NET**
+- Code smarts and formatting: roslyn_ls
+- Turns on with: the .NET SDK (not just the runtime)
+
+**Swift / iOS**
+- Code smarts: sourcekit-lsp
+- Formatter: swift format
+- Debugger: codelldb
+- Turns on with: `swift` (Xcode on Mac)
+
+**Kotlin / KMP / Android**
+- Code smarts: kotlin_lsp (JetBrains)
+- Formatter: ktlint
+- Turns on with: `java` (a JDK)
+
+**Lua** (this config)
+- Code smarts: lua_ls
+- Formatter: stylua
+- Always on
+
+**SQL** (database client)
+- Plugin: `vim-dadbod-completion` (table and column autocomplete in query buffers)
+
+**Markdown** (notes, docs)
+- Plugin: `render-markdown.nvim` (formatted view)
 
 If a language's tool isn't installed on a machine, that language is skipped quietly. Install the tool and restart, and Mason fills in the rest.
 
