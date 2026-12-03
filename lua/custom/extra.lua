@@ -63,6 +63,11 @@ vim.keymap.set('n', '<S-F11>', dap.step_out, { desc = 'Debug: Step Out' })
 vim.keymap.set('n', '<leader>b', dap.toggle_breakpoint, { desc = 'Debug: Toggle [B]reakpoint' })
 vim.keymap.set('n', '<leader>du', dapui.toggle, { desc = '[D]ebug [U]I' })
 vim.keymap.set('n', '<leader>dq', dap.terminate, { desc = '[D]ebug [Q]uit' })
+-- Same actions without F keys (handy on Mac, where F keys need fn and F11 is Show Desktop)
+vim.keymap.set('n', '<leader>dc', dap.continue, { desc = '[D]ebug Start/[C]ontinue' })
+vim.keymap.set('n', '<leader>dn', dap.step_over, { desc = '[D]ebug [N]ext (step over)' })
+vim.keymap.set('n', '<leader>di', dap.step_into, { desc = '[D]ebug Step [I]nto' })
+vim.keymap.set('n', '<leader>do', dap.step_out, { desc = '[D]ebug Step [O]ut' })
 
 -- Adapters are installed by Mason (see languages.lua); paths built portably.
 local mason = vim.fs.joinpath(vim.fn.stdpath 'data', 'mason', 'packages')

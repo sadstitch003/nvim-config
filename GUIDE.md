@@ -41,6 +41,15 @@ What this setup can do and how to use it day to day.
 
 The mouse also works: click, scroll, select, and resize panels.
 
+### Mac vs Windows keys
+| Key in these docs | Windows | Mac |
+|---|---|---|
+| `Ctrl` | Ctrl | Control (not Cmd) |
+| `Alt` | Alt | Option (turn on "Option as Meta" in your terminal, see SETUP.md) |
+| `F5`, `F9`, `F10`... | F keys | `fn` + F key, or use the `Space d` debug keys |
+| Copy / paste in the terminal (outside Neovim) | `Ctrl+C` / `Ctrl+Shift+V` | `Cmd+C` / `Cmd+V` |
+| Copy / paste inside Neovim | `y` / `p` | `y` / `p` |
+
 ### Save, quit, undo
 | Do | Key |
 |---|---|
@@ -150,7 +159,7 @@ Inside any search popup: type to filter, `Ctrl-n` / `Ctrl-p` to move, `Enter` to
 
 1. Put the cursor on a line and press `F9` (or `Space b`) to add a breakpoint.
 2. `F5` to start. Pick a configuration if asked.
-3. Step with `F10` (over), `F11` (into), `Shift-F11` (out). `F5` continues.
+3. Step with `F10` (over), `F11` (into), `Shift-F11` (out). `F5` continues. Without F keys (easier on Mac): `Space d n` (over), `Space d i` (into), `Space d o` (out), `Space d c` (continue).
 4. The debug panels (variables, stack, watches) open automatically. `Space d u` toggles them, `Space d q` stops.
 
 | Language | How to start |

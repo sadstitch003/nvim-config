@@ -46,6 +46,14 @@ Set the font in your terminal app as well. Neovim's icons only show with a Nerd 
 - Ghostty: add `font-family = JetBrainsMono Nerd Font` to `~/.config/ghostty/config`.
 - Windows Terminal: open Settings, go to Defaults, then Appearance, and set Font face to JetBrainsMono Nerd Font.
 
+Mac only: turn on "Option as Meta" so the `Alt` keys (move lines, AI accept) work:
+
+- Terminal.app: open Settings, go to Profiles, then Keyboard, and tick "Use Option as Meta key".
+- iTerm2: open Settings, go to Profiles, then Keys, and set "Left Option key" to Esc+.
+- Ghostty: add `macos-option-as-alt = true` to `~/.config/ghostty/config`.
+
+Mac F keys: press `fn` with the F key, or use the `Space d` debug keys instead. macOS uses `F11` for Show Desktop; turn that off in System Settings, Keyboard, Keyboard Shortcuts, Mission Control if you want `F11` in Neovim.
+
 Windows Terminal only: remove its `Ctrl+V` paste shortcut (Settings, Actions, find Paste, delete the `Ctrl+V` key) so `Ctrl-v` reaches Neovim for block selection, like on Mac. Paste in the terminal with `Ctrl+Shift+V` instead. Inside Neovim, `p` pastes from the system clipboard.
 
 ---

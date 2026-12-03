@@ -4,6 +4,8 @@
 Search all keymaps: `<leader>sk`. Open the docs (Guide / Cheatsheet / Setup): `<leader>?` or `:Docs`.
 Running `nvim` with no file shows a start screen with shortcuts.
 
+**On Mac:** the keys are the same. Keep using `Ctrl` (not `Cmd`); `Cmd` is for the terminal app itself (`Cmd+C` / `Cmd+V` copy and paste). `Alt` is the `Option` key, which needs "Option as Meta" turned on in your terminal (see SETUP.md). F keys need `fn`, so for debugging the `Space d` keys are easier.
+
 ---
 
 ## How do I...? (quick answers when stuck)
@@ -128,6 +130,8 @@ Running `nvim` with no file shows a start screen with shortcuts.
 | `<F5>` | Start / continue |
 | `<F10>` | Step over |
 | `<F11>` / `<S-F11>` | Step into / step out |
+| `<leader>dc` / `<leader>dn` | Start or continue / step over (same as `F5` / `F10`, no F keys needed) |
+| `<leader>di` / `<leader>do` | Step into / step out |
 | `<leader>du` | Toggle debugger UI |
 | `<leader>dq` | Stop debugging |
 
