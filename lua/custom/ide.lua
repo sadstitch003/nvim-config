@@ -128,3 +128,66 @@ if not vim.uv.fs_stat(welcome_marker) then
     end),
   })
 end
+
+-- [[ Panel key hints ]] ------------------------------------------------------
+-- Panels show their main keys in their status line (or top bar when floating),
+-- so it is always visible how to use and close them.
+local panel_hints = {
+  ['neo-tree'] = { { 'Enter', 'open' }, { 'a', 'new' }, { 'r', 'rename' }, { 'd', 'delete' }, { '< >', 'switch view' }, { '?', 'all keys' }, { 'q', 'close' } },
+  aerial = { { 'Enter', 'jump' }, { 'o', 'fold' }, { '?', 'all keys' }, { 'q', 'close' } },
+  dbui = { { 'Enter', 'open' }, { 'A', 'add connection' }, { 'r', 'rename' }, { 'd', 'delete' }, { '?', 'all keys' }, { 'q', 'close' } },
+  dbout = { { 'vic', 'copy cell' }, { 'Ctrl-]', 'follow foreign key' }, { 'q', 'close' } },
+  dbui_query = { { ':w', 'run query' }, { 'Space S', 'run selection' }, { 'Space W', 'save query' }, { 'Space d b', 'database panel' } },
+  toggleterm = { { 'Esc Esc', 'stop typing' }, { 'i', 'type' }, { 'Space t', 'hide' }, { 'Space t l', 'list terminals' } },
+  dapui_scopes = { { 'F5', 'continue' }, { 'F10', 'step over' }, { 'F11', 'step into' }, { 'Space d u', 'hide panels' }, { 'Space d q', 'stop' } },
+  help = { { 'Ctrl-]', 'follow link' }, { 'Ctrl-o', 'back' }, { 'q', 'close' } },
+  qf = { { 'Enter', 'open' }, { 'q', 'close' } },
+  checkhealth = { { 'q', 'close' } },
+}
+
+local function hint_line(items)
+  local parts = {}
+  for _, it in ipairs(items) do
+    parts[#parts + 1] = '%#Special#' .. it[1] .. '%#Comment# ' .. it[2]
+  end
+  return ' ' .. table.concat(parts, '   ')
+end
+
+local function hint_for(buf)
+  local ft = vim.bo[buf].filetype
+  if ft == 'sql' and vim.b[buf].dbui_db_key_name then return panel_hints.dbui_query end
+  return panel_hints[ft]
+end
+
+local function apply_hints(buf)
+  if not vim.api.nvim_buf_is_valid(buf) then return end
+  local items = hint_for(buf)
+  for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+    local floating = vim.api.nvim_win_get_config(win).relative ~= ''
+    local opt = floating and 'winbar' or 'statusline'
+    if items then
+      vim.wo[win][opt] = hint_line(items)
+      vim.w[win].panel_hint = opt
+    elseif vim.w[win].panel_hint then
+      vim.wo[win][vim.w[win].panel_hint] = '' -- window now shows a normal file
+      vim.w[win].panel_hint = nil
+    end
+  end
+end
+
+vim.api.nvim_create_autocmd({ 'FileType', 'BufWinEnter', 'TermOpen' }, {
+  group = vim.api.nvim_create_augroup('panel-hints', { clear = true }),
+  callback = function(args)
+    vim.schedule(function() apply_hints(args.buf) end)
+  end,
+})
+
+-- `q` closes read-only windows that have no close key of their own
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('close-with-q', { clear = true }),
+  pattern = { 'help', 'qf', 'checkhealth', 'dbout', 'man', 'notify' },
+  callback = function(args)
+    vim.bo[args.buf].buflisted = false
+    vim.keymap.set('n', 'q', '<cmd>close<CR>', { buffer = args.buf, silent = true, desc = 'Close window' })
+  end,
+})

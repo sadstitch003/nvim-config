@@ -28,6 +28,25 @@ Running `nvim` without a file opens the start screen, which lists the most commo
 
 `Space ?` opens a menu of these documents from anywhere in Neovim. The command `:Docs` does the same.
 
+### Panels and how to close them
+
+Panels are the windows that open next to your files, such as the file explorer, the outline, the database panel, terminals, and the debug panels. Each panel shows its most important keys in the bar at its bottom edge, including how to close it. Floating windows show the same bar at the top.
+
+| Window | Close or hide with |
+|---|---|
+| File explorer | `q` or `\` |
+| Outline | `q` or `Space o` |
+| Database panel | `q` or `Space d b` |
+| Database query results | `q` |
+| Help pages, `:checkhealth` results, quickfix list | `q` |
+| Search window | `Esc` |
+| Key popup after `Space` | `Esc` |
+| Terminal | `Space t` hides it and keeps it running |
+| Debug panels | `Space d u` |
+| lazygit and Mason | `q` |
+
+If a window has no other way out, `:q` closes it.
+
 ### Editing modes
 
 Neovim works in modes. Each mode gives keys a different meaning, which is why the same key can move the cursor in one mode and type a letter in another.

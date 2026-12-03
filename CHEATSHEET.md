@@ -17,6 +17,7 @@ The leader key is `Space`, written as `<leader>` in the key tables. Press `Space
 | Switch between file tabs | `Shift-h` / `Shift-l`, or `Space Space` |
 | Close the current file | `Space b d` |
 | Save / quit | `:w` / `:qa` |
+| Close a panel or popup | `q`, or `Esc` for search windows and the key popup |
 | Undo / redo | `u` / `Ctrl-r` |
 | Comment out a line | `gcc` |
 | Replace text in the file | `:%s/old/new/g` |

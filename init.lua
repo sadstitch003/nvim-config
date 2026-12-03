@@ -199,7 +199,11 @@ do -- Telescope: fuzzy finder
   local plugins = { gh 'nvim-lua/plenary.nvim', gh 'nvim-telescope/telescope.nvim', gh 'nvim-telescope/telescope-ui-select.nvim' }
   if vim.fn.executable 'make' == 1 then table.insert(plugins, gh 'nvim-telescope/telescope-fzf-native.nvim') end
   vim.pack.add(plugins)
-  require('telescope').setup { extensions = { ['ui-select'] = { require('telescope.themes').get_dropdown() } } }
+  require('telescope').setup {
+    -- A single Esc closes the search window
+    defaults = { mappings = { i = { ['<Esc>'] = require('telescope.actions').close } } },
+    extensions = { ['ui-select'] = { require('telescope.themes').get_dropdown() } },
+  }
   pcall(require('telescope').load_extension, 'fzf')
   pcall(require('telescope').load_extension, 'ui-select')
 
