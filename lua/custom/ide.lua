@@ -29,6 +29,11 @@ require('neo-tree').setup {
     follow_current_file = { enabled = true },
     hijack_netrw_behavior = 'open_default',
     use_libuv_file_watcher = true, -- refresh when AI agents create/delete files
+    filtered_items = {
+      hide_dotfiles = false, -- show .env, .gitignore, etc.
+      hide_gitignored = false,
+      hide_by_name = { '.git' },
+    },
   },
   window = { width = 32 },
 }
